@@ -1,0 +1,251 @@
+//デフォルト
+@use "../../node_modules/sanitize.css/sanitize.css";
+@use "./core/temp-sanitize";
+@use "./core/reset";
+@use "./layout/footerbreadcrumbs";
+@use "./layout/header";
+@use "./layout/footer";
+
+//2024
+@use "./core/button";
+@use "./core/common" as c;
+
+//その他
+@use "../../node_modules/slick-carousel/slick/slick.css";
+@use "./lib/slick_theme";
+@use "../../node_modules/swiper/swiper-bundle.min.css";
+@use "./module/module_top_mv_renewal"; //MV2
+@use "./module/module_results_logo_silder"; //導入事例ロゴスライダー
+@use "./module/module_results_case_silder"; //導入事例ケーススライダー
+@use "./module/module_support_system_v7"; //充実のサポート体制
+@use "./module/module_price_system_new";
+@use "./module/_module_news_topice";
+@use "./module/module_useful_new"; //お役立ち情報
+@use "./module/module_ebook_new";
+@use "./module/module_footer_cta";
+
+@use "./module/module_top_mv_renewal_v8"; //MV
+@use "./module/_module_cta_feelfree_v8"; //CTA
+@use "./module/module_price_system_new_v8"; //料金
+
+//セクション
+section {
+    width: 100%;
+    height: auto;
+    .inner {
+        width: 100%;
+        height: auto;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 0;
+        box-sizing: border-box;
+        @include c.pc {
+            padding: 60px 0;
+        }
+    }
+
+    .inner-full {
+        width: 100%;
+        height: auto;
+        padding: 40px 0;
+        box-sizing: border-box;
+        @include c.pc {
+            padding: 60px 0;
+        }
+    }
+}
+
+
+//導入事例
+.top-results {
+    background-color: c.$sub-color;
+    &__head {
+        width: 100%;
+        height: auto;
+    }
+}
+
+.results-case-slider {
+    padding-bottom: 50px;
+    @include c.pc {
+        padding-bottom: 60px;
+    }
+}
+
+
+.uxr-a-visible {
+    .results-case-slider {
+        padding-bottom: 0px;
+    }
+    
+    .intro-list__note {
+        text-align: left;
+        @include c.pc {
+            text-align: right;
+        }
+    }
+    .price-plan-v8__initial,
+    .price-plan-v8__list {
+        background-color: #fff;
+    }
+    .price-plan-v8__item {
+        background-color: #fff;
+    }
+}
+
+.top-reason {
+    width: calc(100% - 30px);
+    margin: 0 auto;
+    height: auto;
+    background-color: c.$white;
+    @include c.pc {
+        width: 100%;
+    }
+
+    &__inner {
+        width: 100%;
+        height: auto;
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 0 15px;
+        box-sizing: border-box;
+        @include c.pc {
+            padding: 0 30px;
+        }
+    }
+
+    &__head {
+        width: 100%;
+        height: auto;
+    }
+
+    &__body {
+        width: 100%;
+        height: auto;
+        @include c.pc {
+            // padding-bottom: 60px;
+        }
+    }
+
+    &__lists {
+        width: 100%;
+        height: auto;
+
+        @include c.pc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px 0;
+        }
+    }
+
+    &__item {
+        // background-color: red;
+        box-sizing: border-box;
+        padding: 20px 0;
+        &:not(:first-child) {
+            border-top: 1px dashed c.$main-color;
+        }
+
+        &:first-child {
+            padding: 0 0 20px 0;
+        }
+        &:last-child {
+            padding: 20px 0 0 0;
+        }
+
+        @include c.pc {
+            width: calc(92% / 3);
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        &--title {
+            font-size: 1.8rem;
+            line-height: 1;
+            text-align: center;
+            color: c.$main-color;
+            @include c.pc {
+                font-size: 2.6rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        &--img {
+            width: 100%;
+            // max-width: 36px;
+            height: auto;
+            margin-right: 5px;
+            img {
+                width: 100%;
+                height: auto;
+            }
+            @include c.pc {
+                // max-width: 96px;
+                margin: 0 auto 0 auto;
+            }
+        }
+
+        &--text {
+            font-size: 1.6rem;
+            line-height: 1.5;
+            color: #212121;
+            @include c.pc {
+                font-size: 1.6rem;
+            }
+        }
+    }
+
+    &__heading {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        @include c.pc {
+            margin-bottom: 15px;
+            display: block;
+        }
+    }
+
+    &__line {
+        display: none;
+        @include c.pc {
+            display: block;
+            width: 4%;
+            position: relative;
+            &::after {
+                content: "";
+                display: block;
+                width: 2px;
+                height: 100%;
+                border-right: 2px dashed c.$main-color;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translateY(-50%) translateX(-50%);
+                -webkit-transform: translateY(-50%) translateX(-50%);
+            }
+        }
+    }
+
+    &__more {
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+        span {
+            font-size: 1.4rem;
+            @include c.pc {
+                font-size: 1.8rem;
+            }
+        }
+        @include c.pc {
+            margin-top: 40px;
+        }
+    }
+}
+
+.price-plan-v8 {
+    background-color: c.$sub-color;
+}

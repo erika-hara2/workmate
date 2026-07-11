@@ -1,0 +1,136 @@
+@use "../core/settings" as set;
+// ===========================================================
+//
+//  news_list
+//
+// ===========================================================
+// お知らせ
+.news-list {
+	font-family: set.$text-font !important;
+
+	&__text {
+		max-width: 690px;
+		text-align: center;
+		margin-bottom: 40px;
+		@include set.sp {
+			margin: 10px auto 40px auto;
+		}
+	}
+
+	&__item {
+		font-family: set.$text-font !important;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		    border-bottom: 1px solid rgb(224, 224, 224);
+		&::after {
+			content: "\e804";
+			width: 1em;
+			height: 1em;
+			font-family: "fontello";
+		}
+	}
+	&__link {
+		width: 95%;
+		display: block;
+		line-height: 1;
+		padding: 15px 0;
+		box-sizing: border-box;
+		transition: 0.3s;
+		@include set.pc {
+			padding: 20px 15px 20px 25px;
+		}
+		&:hover,
+		&:visited,
+		&:active,
+		&:focus {
+			text-decoration: none;
+		}
+		&:hover {
+			.news-list__body {
+				&:before {
+					@include set.pc {
+						position: absolute;
+						width: 12px;
+						height: 56px;
+						content: "";
+						background: #f56f43
+;
+						left: -25px;
+					}
+				}
+			}
+			.news-list__title {
+				text-decoration: underline;
+			}
+		}
+	}
+	&__body {
+		position: relative;
+		@include set.pc {
+			width: 100%;
+			font-size: 0;
+		}
+	}
+	&__detail,
+	&__title {
+		@include set.pc {
+			vertical-align: middle;
+			box-sizing: border-box;
+		}
+	}
+	&__detail {
+		@include set.pc-max {
+			width: 100%;
+			overflow: hidden;
+			margin-bottom: 1em;
+		}
+		@include set.pc {
+			width: 280px;
+			margin-bottom: 10px;
+		}
+	}
+	&__date,
+	&__category {
+		@include set.pc {
+			display: inline-block;
+		}
+	}
+	&__date {
+		font-size: 14px;
+		@include set.pc-max {
+			float: left;
+			margin-top: 7px;
+			width: 25%;
+		}
+		@include set.pc {
+			padding-right: 30px;
+		}
+	}
+	&__category {
+		background: set.$main-color;
+		text-align: center;
+		line-height: 1;
+		font-size: 14px;
+		padding: 5px 10px;
+		border-radius: 50px;
+		width: fit-content;
+		@include set.pc-max {
+			float: left;
+		}
+	}
+	&__title {
+		font-weight: 700;
+		overflow: hidden;
+		line-height: 1.4;
+		font-size: 1.4rem;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.aside-left {
+		@include set.pc {
+			width: 72.5%;
+			max-width: 870px;
+		}
+	}
+}

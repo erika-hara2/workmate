@@ -1,0 +1,75 @@
+@charset "UTF-8";
+//デフォルト
+@use "../../node_modules/sanitize.css/sanitize.css";
+@use "./core/temp-sanitize";
+@use "./core/reset";
+@use "./layout/footerbreadcrumbs";
+@use "./layout/header";
+@use "./layout/footer";
+
+@use "./core/button";
+@use "./core/common" as c; //「setting.scss」,「title.scss」,「base.scss」
+
+.wrapper-404 {
+  padding: 3rem 1.5rem 6rem;
+  @include c.pc {
+    padding: 9rem 0 8rem 0;
+  }
+  .contents-404 {
+    padding: 0 1.5rem;
+
+    @include c.pc {
+      margin-bottom: 60px;
+    }
+   
+    &__title {
+      h2 {
+        font-size: 10rem;
+        font-family: "Work Sans", sans-serif;
+        line-height: 1.2;
+        color: c.$bg-orange;
+        margin-bottom: 20px;
+        text-align: center;
+        letter-spacing: -2px;
+       
+      }
+      @include c.pc {
+        display: none;
+      }
+    }
+
+    &__text {
+      margin-bottom: 30px;
+      @include c.pc {
+        margin-left: 3.8rem;
+        margin-bottom: 0;
+      }
+      h2 {
+        display: none;
+        @include c.pc {
+          display: block;
+          font-size: 12.8rem;
+          font-family: "Work Sans", sans-serif;
+          line-height: 1.2;
+          color:c.$bg-orange;
+          margin-bottom: 0;
+          letter-spacing: -2.5px;
+           text-align:center;
+        }
+      }
+      p {
+        font-size: 1.4rem;
+        line-height: 1.6;
+        max-width: 655px;
+        margin: 0 auto;
+         text-align:center;
+      }
+    }
+  }
+
+  &__button {
+    width: 100%;
+    height: auto;
+    text-align: center;
+  }
+}

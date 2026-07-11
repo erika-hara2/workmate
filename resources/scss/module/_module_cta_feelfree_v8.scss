@@ -1,0 +1,81 @@
+@charset "UTF-8";
+@use "../core/common" as c;
+
+.cta-feelfree {
+    background:  #f56f43 ;
+    &__inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        @include c.pc {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+        @include c.pc-max {
+            padding: 0 15px;
+        }
+    }
+
+    &__imgbox {
+        display: none;
+        @include c.pc {
+            display: block;
+            flex: 1;
+            max-width: 440px;
+        }
+    }
+
+    &__titlebox {
+        @include c.pc {
+            // flex: 1;
+            align-items: flex-start;
+            text-align: left;
+        }
+    }
+
+    &__title {
+        font-size: clamp(2rem, 3.64vw, 4rem);
+        text-align: center;
+        color: #fff;
+        margin-bottom: 30px;
+        @include c.pc {
+            // font-size: 4rem;
+            text-align: left;
+        }
+    }
+
+    &__note {
+        font-size: clamp(1.4rem, 0.36vw, 1.6rem);
+        font-weight: 700;
+        line-height: 1.7;
+        color: #fff;
+        display: table;
+        margin: 0 auto;
+        margin-bottom: 30px;
+        @include c.pc {
+            // display: block;
+            text-align:center;
+        }
+    }
+
+    &__link {
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0 10px;
+        margin: 0 auto;
+        @include c.pc {
+            flex: 1;
+            gap: 0 20px;
+        }
+        
+        a.btn--blue {
+            border: none;
+        }
+    }
+}

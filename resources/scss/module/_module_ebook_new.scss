@@ -1,0 +1,323 @@
+@use "../core/settings" as set;
+// ===========================================================
+//
+//  ebookの一覧：トップやサービストップにある３or4カラムのカセット
+//
+//
+// ===========================================================
+
+// 記事リスト
+
+.document__text {
+    text-align: center;
+    p {
+        margin-bottom: 15px;
+    }
+}
+// 記事アイテム
+.document-item {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    @include set.pc-max {
+        display: flex;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0px;
+        padding-left: 15px;
+    }
+    &__item a,
+    &__link,
+    &__button {
+        transition: 0.3s;
+    }
+    &__item {
+        scroll-snap-align: center;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        padding-right: 20px;
+        position: relative;
+        display: block;
+        box-sizing: border-box;
+        @include set.tab {
+            flex: 0 0 32%;
+        }
+        @include set.pc {
+            display: inline-block;
+            flex: 0 0 25%;
+            padding: 15px;
+        }
+        &:last-child {
+            @include set.pc-max {
+                margin-bottom: 30px;
+            }
+        }
+        a {
+            display: block;
+            &:hover,
+            &:visited,
+            &:active,
+            &:focus {
+                text-decoration: none;
+            }
+            &:hover {
+                transform: scale(0.95);
+                .contents-more-button p {
+                    background: set.$gray-dark;
+                    color: set.$white;
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+
+    &__wrappear {
+        box-shadow: set.$default-shadow;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        transition: 250ms;
+        background: set.$white;
+        border: 3px solid set.$gray-pastel;
+
+        @include set.pc-max {
+            width: 250px;
+            overflow: hidden;
+            &:hover {
+                transform: scale(0.95);
+            }
+        }
+    }
+
+    &__body {
+        position: relative;
+        padding: 20px;
+        box-sizing: border-box;
+        .contents-more-button {
+            margin-top: 20px;
+        }
+    }
+    &__title {
+        line-height: 1.4;
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: bold;
+        text-align: left;
+        @include set.pc {
+            font-size: 1.6rem;
+        }
+    }
+    &__text {
+        color: set.$default-color;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        @include set.pc {
+            font-size: 1.8rem;
+        }
+    }
+    &__company {
+        font-size: 1.4rem;
+        line-height: 1.4;
+        color: set.$default-color;
+        font-weight: bold;
+        margin-bottom: 0.8em;
+    }
+    &__tag {
+        margin-bottom: 10px;
+        span {
+            margin: 0 10px 10px 0;
+        }
+    }
+    &__button {
+        display: block;
+        padding: 15px 0;
+        width: 80%;
+        background-color: set.$main-color;
+        border-radius: 100px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        margin: 0 auto 20px auto;
+        @include set.pc {
+            font-size: 1.8rem;
+        }
+    }
+    .contents-more-button--yellow {
+        p {
+            font-size: 1.4rem;
+            @include set.pc {
+                font-size: 1.6rem;
+                padding: 20px 10px;
+            }
+        }
+    }
+}
+
+.document-item {
+    &__img {
+        position: relative;
+        width: 100%;
+        &:before {
+            content: "";
+            display: block;
+            padding-top: 56.25%;
+        }
+    }
+    &__inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        overflow: hidden;
+        margin: 0;
+        img {
+            display: block;
+            width: 100%;
+            transition: 0.3s;
+            &:hover {
+                opacity: 0.7;
+            }
+        }
+    }
+}
+
+///////////////////////////
+/// document
+/// ////////////////////////
+.document {
+    width: 100%;
+    height: auto;
+    &__inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__head {
+        width: 100%;
+        height: auto;
+        margin-bottom: 40px;
+        h3 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1;
+            text-align: center;
+            color: #0a437a;
+            @include set.pc {
+                font-size: 2.4rem;
+            }
+        }
+    }
+
+    &__body {
+        width: 100%;
+        height: auto;
+    }
+
+    &-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 0 30px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 10px 2px;
+        @include set.pc {
+        }
+
+        &__item {
+            min-width: 255px;
+            // border: 2px #f56f43 solid;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.5s;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            &:hover {
+                // transform: scale(0.95);
+                transform: scale(0.97);
+            }
+            @include set.pc {
+            }
+        }
+
+        &__img {
+            width: 100%;
+            height: auto;
+            padding: 25px 30px 35px 20px;
+            box-sizing: border-box;
+            background-color: #f9f4ee;
+
+            img {
+                width: 100%;
+                height: auto;
+                z-index: 1;
+                position: relative;
+            }
+        }
+
+        &__imgset {
+            width: auto;
+            height: auto;
+            position: relative;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            // &::before {
+            //     content: "";
+            //     position: absolute;
+            //     width: 100%;
+            //     height: 100%;
+            //     transform: rotate(4deg);
+            //     transform-origin: 0px 10px;
+            //     background: #f9f4ee;
+            //     box-shadow:  0 4px 4px rgba(245, 111, 67, 0.25);
+            //     left: 16px;
+            //     top: 0px;
+            //     filter: blur(3px);
+            // }
+        }
+
+        &__content {
+            width: 100%;
+            height: auto;
+            padding: 15px 20px 20px 20px;
+            box-sizing: border-box;
+        }
+
+        &__lead {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #0a437a;
+            text-align: center;
+            em {
+                font-size: 2.1rem;
+                color: #72c640;
+                font-weight: bold;
+                font-style: normal;
+            }
+        }
+
+        &__title {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #0a437a;
+        }
+
+        &__link {
+            width: 100%;
+            height: auto;
+            margin-top: 10px;
+        }
+    }
+
+    &-more {
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 40px;
+    }
+}

@@ -1,0 +1,845 @@
+@use "./common" as c;
+@use "./settings" as set;
+////////////////////////
+/// ボタン共通
+////////////////////////
+.btn-white,
+.btn-yellow,
+.btn-blue {
+    border-radius: 50px;
+    border: 2px solid;
+    width: 100%;
+    text-align: center;
+    &:hover {
+        opacity: 0.85;
+        transform: scale(1.05);
+        transition: 0.3s;
+    }
+
+    a,
+    span {
+        cursor: pointer;
+        font-weight: c.$bold;
+        text-align: center;
+    }
+    > p,
+    > a {
+        display: block;
+    }
+}
+
+////////////////////////
+/// ボタンの色、形ごとの設定
+////////////////////////
+.btn-yellow {
+    background: c.$main-color;
+    border-color: c.$main-color;
+    p,
+    a,
+    span {
+        color: c.$white;
+    }
+}
+.btn-white {
+    background: c.$white;
+    border-color: c.$main-color;
+    p,
+    a,
+    span {
+        color: c.$main-color;
+    }
+}
+.btn-white-square {
+    background: c.$white;
+    border-color: c.$main-color;
+    border-radius: 10px;
+    width: 100%;
+    text-align: center;
+    p,
+    a,
+    span {
+        color: c.$main-color;
+    }
+}
+
+.btn-shadow {
+    box-shadow: 0 4px 4px rgba(245, 111, 67, 0.25);
+}
+.btn-large {
+    a {
+        padding: 15px 20px;
+        @include c.pc {
+            padding: 24px 30px 18px;
+            max-width: 610px;
+            font-size: 1.8rem;
+        }
+    }
+}
+
+////////////////////////////////////////
+/// button
+/// ///////////////////////////////////
+.btn {
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+    span {
+        display: inline-flex;
+        /* margin: 0 auto; */
+        height: 100%;
+        align-items: center;
+        em {
+            font-style: inherit;
+            display: none;
+            @include set.pc {
+                display: inline-block;
+            }
+        }
+        i {
+            font-style: inherit;
+            display: inline-block;
+            @include set.pc {
+                display: none;
+            }
+        }
+    }
+    &:hover {
+        opacity: 0.85;
+        transform: scale(1.05);
+        transition: 0.3s;
+    }
+
+    // ボタンサイズ
+    &--base {
+        width: 100%;
+        max-width: 540px;
+        height: 54px;
+        span {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+    }
+
+    // &--full {
+    //     width: 100%;
+    //     max-width: none;
+    //     height: 43px;
+    //     span {
+    //         font-size: 1.4rem;
+    //         font-weight: bold;
+    //     }
+    //     @include set.pc {
+    //         height: 54px;
+    //         span {
+    //             font-size: 1.8rem;
+    //         }
+    //     }
+    // }
+
+    &--large {
+        width: 100%;
+        max-width: 580px;
+        height: 50px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            height: 60px;
+            span {
+                font-size: 1.8rem;
+            }
+        }
+    }
+
+    &--middle {
+        width: 100%;
+        max-width: 500px;
+        height: 50px;
+        font-weight: bold;
+        span {
+            font-size: 1.6rem;
+        }
+        @include set.pc {
+            height: 60px;
+            span {
+                font-size: 1.8rem;
+            }
+        }
+    }
+
+    &--small {
+        width: 100%;
+        max-width: 350px;
+        height: 50px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            height: 60px;
+            span {
+                font-size: 1.8rem;
+            }
+        }
+    }
+    &--xs {
+        width: 100%;
+        max-width: 260px;
+        height: 50px;
+        font-weight: bold;
+        span {
+            font-size: 1.6rem;
+        }
+        @include set.pc {
+            height: 60px;
+            span {
+                font-size: 2rem;
+            }
+        }
+    }
+
+    &--min {
+        // width: auto;
+        // max-width: inherit;
+        width: 100%;
+        height: 35px;
+        font-weight: bold;
+        // padding: 0 30px;
+        // box-sizing: border-box;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            // height: 35px;
+            // padding: 0 30px;
+            span {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    // &--card {
+    //     width: 100%;
+    //     max-width: 300px;
+    //     height: 35px;
+    //     span {
+    //         font-size: 1.4rem;
+    //         font-weight: bold;
+    //     }
+    // }
+
+    // &--cta {
+    //     width: 100%;
+    //     max-width: 350px;
+    //     padding: 15px 0;
+    //     span {
+    //         font-size: 1.4rem;
+    //         font-weight: bold;
+    //     }
+    //     @include set.pc {
+    //         span {
+    //             font-size: 1.8rem;
+    //         }
+    //     }
+    // }
+
+    // &--datebase {
+    //     width: 100%;
+    //     max-width: 580px;
+    //     padding: 10px 0;
+    //     span {
+    //         font-size: 1.4rem;
+    //         font-weight: bold;
+    //     }
+    //     @include set.pc {
+    //         padding: 14px 0;
+    //         span {
+    //             font-size: 1.8rem;
+    //         }
+    //     }
+    // }
+
+    // &--big {
+    //     padding: 11px 0;
+    //     line-height: 1.7;
+    //     @include set.pc {
+    //         height: 69px;
+    //         padding: 20px 0;
+    //     }
+    // }
+    //関連製品のご紹介
+    &--products--large {
+        width: 100%;
+        // max-width: 200px;
+        height: 40px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            height: 50px;
+            span {
+                font-size: 1.6rem;
+            }
+        }
+    }
+    &--products--min {
+        width: 100%;
+        height: 40px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            max-width: 144px;
+            height: 35px;
+            span {
+                font-size: 1.6rem;
+            }
+        }
+    }
+    //header
+    &--header {
+        // display: flex;
+        // align-items: center;
+        // justify-content: center;
+        // width: 100%;
+        // max-width: 180px;
+        height: 50px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            height: 40px;
+            span {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    //footer
+    &--footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 240px;
+        height: 35px;
+        font-weight: bold;
+        span {
+            font-size: 1.4rem;
+        }
+        @include set.pc {
+            height: 40px;
+            span {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    //色
+    &--blue {
+        background-color: c.$white;
+        border: 2px c.$main-color solid;
+        //  box-shadow: 0 4px 4px rgba(245, 111, 67, 0.25);
+        span {
+            color: c.$main-color;
+        }
+    }
+
+    &--blueicon {
+        background-color: c.$white;
+        border: 2px c.$main-color solid;
+         box-shadow: 0 4px 4px rgba(245, 111, 67, 0.25);
+        span {
+            color: c.$main-color;
+        }
+        &:hover {
+            background-color: c.$base-color;
+        }
+    }
+
+    &--yellow {
+        border: 2px solid c.$white;
+        background-color: c.$main-color;
+        // box-shadow: 0 4px 4px rgba(245, 111, 67, 0.25);
+        span {
+            color: c.$white;
+        }
+    }
+
+    &--noshadow {
+        box-shadow: none;
+    }
+
+    &--white {
+        border: 2px solid c.$white;
+        background-color: c.$main-color;
+        span {
+            color: c.$white;
+        }
+    }
+
+    //形
+    &--circle {
+        border-radius: 100px;
+    }
+
+    &--square {
+        border-radius: 10px;
+    }
+
+    //////// icon ///////
+    &--arrow_left {
+        span {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+            &::before {
+                content: "\e802";
+                position: relative;
+                font-family: fontello;
+                font-size: 0.9em;
+                line-height: 1;
+                margin-top: 2px;
+                margin-right: 15px;
+                align-items: center;
+                flex-direction: row;
+            }
+        }
+    }
+    &--arrow_right,
+    &--arrow_down {
+        span {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+            &:after {
+                position: relative;
+                font-family: fontello;
+                font-size: 0.9em;
+                line-height: 1;
+                margin-top: 2px;
+                margin-left: 15px;
+                align-items: center;
+                flex-direction: row;
+            }
+        }
+    }
+
+    /// 矢印右向け アイコン　>
+    &--arrow_right {
+        span {
+            &:after {
+                content: "\e804";
+            }
+        }
+    }
+
+    /// 矢印下向き アイコン　v
+    &--arrow_down {
+        span {
+            &:after {
+                content: "\e801";
+            }
+        }
+    }
+
+    /// 外部サイト用 アイコン
+    &--arrow_target {
+        span {
+            &:after {
+                content: "\e801";
+            }
+        }
+    }
+
+    /// jinji アイコン
+    &--jinji {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_jinji_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    // kintai アイコン
+    &--kintai {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_kintai_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    // keihi アイコン
+    &--keihi {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_keihi_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    // 給与 アイコン
+    &--payroll {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_payroll_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //workflow アイコン
+
+    &--workflow {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_workflow_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //keihi アイコン
+    &--keihi {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_keihi_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //evaluation アイコン
+    &--evaluation {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_evaluation_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //e-learning アイコン
+
+    &--elearning {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_elearning_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //人事データ分析
+    &--hrdata {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_hrdata_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //福利厚生
+
+    &--benefits {
+        span {
+            position: relative;
+            justify-content: flex-start;
+            align-items: center;
+            &::before {
+                display: inline-block;
+                width: 17px;
+                height: 15px;
+                content: "";
+                // background-image: url(../../images/common/icon/btn_benefits_001.svg);
+                background-repeat: no-repeat;
+                background-position: center center;
+                background-size: contain;
+                margin-right: 5px;
+                @include set.pc {
+                    width: 26px;
+                    height: 25px;
+                    background-size: auto auto;
+                    margin-right: 10px;
+                }
+            }
+            @include c.tab {
+                display: flex;
+            }
+            @include c.pc {
+                display: flex;
+            }
+        }
+    }
+
+    //緑矢印
+    &--greenarrow {
+        width: 100%;
+        height: 54px;
+        box-sizing: border-box;
+        text-align: left;
+        padding: 0 15px;
+        position: relative;
+        span {
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: inline-flex;
+            color: #000;
+        }
+        &::after {
+            font-family: "fontello";
+            content: "\e811";
+            position: absolute;
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #72c640;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+a {
+    .btn-white,
+    .btn-yellow,
+    .btn-blue,
+    .btn {
+        &:hover {
+            transform: scale(1);
+        }
+    }
+}
+
+//ボタンテキストPCSP切り替え
+.btn {
+    .pc-text {
+        @include c.pc {
+            display: block;
+        }
+        @include c.pc-max {
+            display: none;
+        }
+    }
+    .sp-text {
+        @include c.pc {
+            display: none;
+        }
+        @include c.pc-max {
+            display: block;
+        }
+    }
+}

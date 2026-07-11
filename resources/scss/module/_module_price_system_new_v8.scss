@@ -1,0 +1,345 @@
+@use "../core/settings" as c;
+
+//////////////////////
+/// price-plan
+/// //////////////////
+.price-plan-v8 {
+    background-color: #f1f5f9;
+
+    &__body {
+        width: 100%;
+        height: auto;
+        // margin-bottom: 40px;
+    }
+    &__fee {
+        width: 100%;
+        // max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px 0;
+        @include c.pc {
+            flex-direction: row;
+            gap: inherit;
+        }
+    }
+
+    &__initial {
+        width: 100%;
+        height: 160px;
+        background-color: c.$white;
+        border: 2px solid #fff;
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        @include c.pc {
+            // width: 282px;
+            // width: 23.5%;
+            height: 229px;
+        }
+
+        &--title {
+            font-size: 2.4rem;
+            font-weight: bold;
+            line-height: 1.5;
+            text-align: center;
+            color: c.$main-color;
+            @include c.pc {
+                font-size: 2.8rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        &--icon {
+            display: none;
+            @include c.pc {
+                width: auto;
+                height: auto;
+                display: block;
+            }
+        }
+    }
+
+    &__monthly {
+        flex: 1;
+        width: 100%;
+        height: auto;
+        background-color: #f1f5f9;
+        border: 2px solid #0a437a;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        @include c.pc {
+            width: 750px;
+            height: 229px;
+        }
+    }
+
+    &__header {
+        width: 100%;
+        height: 49px;
+        background-color: #0a437a;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        @include c.pc {
+            font-size: 2.2rem;
+        }
+    }
+    &__list {
+        width: 100%;
+        flex: 1;
+        background-color: c.$white;
+
+        box-sizing: border-box;
+        display: grid;
+        padding: 20px 15px;
+        grid-template-columns: 1fr;
+        gap: 6px 0;
+        position: relative;
+        @include c.pc {
+            padding: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 20px;
+        }
+
+        &--title {
+            font-size: 1.6rem;
+            line-height: 1;
+            font-weight: bold;
+            text-align: center;
+            color: c.$main-color;
+            @include c.pc {
+                font-size: 2rem;
+            }
+        }
+
+        &--summary {
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-size: 2.1rem;
+            line-height: 1;
+            font-weight: bold;
+            color: #211512;
+            margin-top: 3px;
+            @include c.pc {
+                font-size: 2.5rem;
+                gap: 7px;
+            }
+            span {
+                font-size: 5.6rem;
+                // font-family: "Noto Sans", sans-serif;
+                line-height: 1.2;
+                position: relative;
+                top: 8px;
+                @include c.pc {
+                    font-size: 6.5rem;
+                    line-height: 1;
+                }
+            }
+            em {
+                font-style: inherit;
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
+        }
+        &--icon {
+            width: 140px;
+            height: auto;
+            margin: 0 auto;
+            margin-top: 12px;
+            @include c.pc {
+                width: auto;
+                height: auto;
+                margin-top: 12px;
+            }
+        }
+    }
+    li:nth-child(1) {
+        @include c.pc {
+            margin-right: 15px;
+        }
+    }
+    li:nth-child(3) {
+        @include c.pc {
+            margin-left: 15px;
+        }
+    }
+
+    &__item {
+        background-color: #f1f5f9;
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 18px 0;
+        @include c.pc {
+            padding: 20px 0;
+        }
+    }
+
+    &__plus {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        color: #fff;
+        font-size: 3rem;
+        border-radius: 100px;
+
+        position: relative;
+        @include c.pc {
+            width: 54px;
+            height: 54px;
+            margin: 0 27px;
+        }
+        &::before {
+            position: absolute;
+            content: "";
+            width: 26px;
+            height: 3px;
+            background-color: c.$black;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%);
+            -webkit-transform: translateY(-50%) translateX(-50%);
+            @include c.pc {
+                width: 30px;
+                height: 3px;
+            }
+        }
+        &::after {
+            position: absolute;
+            content: "";
+            width: 3px;
+            height: 26px;
+            background-color: c.$black;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%);
+            -webkit-transform: translateY(-50%) translateX(-50%);
+
+            @include c.pc {
+                width: 3px;
+                height: 30px;
+            }
+        }
+    }
+    &__multipli {
+        position: relative;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        font-size: 3rem;
+        margin: 0 auto;
+        border-radius: 100px;
+        // position: relative;
+        transform: rotate(45deg);
+        @include c.pc {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            -webkit-transform: translate(-50%, -50%) rotate(45deg);
+            display: flex;
+            width: 37px;
+            height: 37px;
+        }
+        &::before {
+            position: absolute;
+            content: "";
+            width: 26px;
+            height: 3px;
+            background-color: #6c8eaf;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%);
+            -webkit-transform: translateY(-50%) translateX(-50%);
+            @include c.pc {
+                width: 20px;
+                height: 2px;
+            }
+        }
+        &::after {
+            position: absolute;
+            content: "";
+            width: 3px;
+            height: 26px;
+            background-color: #6c8eaf;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%);
+            -webkit-transform: translateY(-50%) translateX(-50%);
+            @include c.pc {
+                width: 2px;
+                height: 20px;
+            }
+        }
+    }
+
+    &__note {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: #211512;
+        text-align: left;
+        margin: 0 auto;
+        margin-top: 15px;
+        // max-width: 1120px;
+        @include c.pc {
+            line-height: 1;
+            text-align: right;
+        }
+    }
+
+    &__link {
+        width: 100%;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px;
+        @include c.pc {
+            margin-top: 40px;
+        }
+
+        .lead {
+            @include c.pc {
+                margin-bottom: 20px;
+                font-size: 1.6rem;
+            }
+            span {
+                @include c.pc-max {
+                    font-size: 1.8rem;
+                }
+            }
+        }
+    }
+}
+
+.price-plan-combination + .price-plan__note {
+    display: none;
+    @include c.pc {
+        display: block;
+    }
+}

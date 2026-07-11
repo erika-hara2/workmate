@@ -1,0 +1,155 @@
+@use "../core/common" as c;
+@use "../module/module_footer_renewal_cta";
+@use "../module/module_footer_nav";
+@use "../module/module_footer_info";
+
+
+
+.footer {
+  color: c.$black;
+  &__box {
+    background: c.$white;
+    padding: 50px 0;
+    @include c.pc {
+      padding: 60px 0;
+    }
+  }
+  &__logo {
+    text-align: center;
+    @include c.pc {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+    p {
+      font-size: 1.2rem;
+      @include c.pc {
+        text-align: left;
+      }
+    }
+    img {
+    }
+    &__wrap {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 16px;
+      @include c.pc {
+        gap: 12px;
+        flex-direction: row;
+      }
+    }
+  }
+  &__textbox {
+    @include c.pc {
+      display: flex;
+      align-items: center;
+      font-size: 1.4rem;
+    }
+    p {
+      @include c.pc-max {
+        margin-top: 10px;
+        margin-bottom: 30px;
+      }
+    }
+  }
+  &__sharebutton {
+    display: none;
+    @include c.pc {
+      display: block;
+    }
+    ul {
+      display: flex;
+      @include c.pc-max {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      @include c.pc {
+        width: 130px;
+        padding-left: 30px;
+        border-left: 2px solid c.$white;
+      }
+      img {
+        width: 40px;
+        height: 40px;
+      }
+      li:nth-child(odd) {
+        margin-right: 20px;
+      }
+    }
+    &--sp {
+      border-top: 1px solid #a6a1a0;
+      display: block;
+      @include c.pc {
+        display: none;
+      }
+      ul {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding-top: 30px;
+      }
+    }
+  }
+}
+//共通
+.footer {
+  font-family: c.$basic-font;
+  .container {
+    @include c.pc {
+      max-width: 1500px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+    @media screen and (min-width: 1560px) {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+}
+
+//コピーライト
+small {
+  background: c.$main-color;
+  text-align: center;
+  display: block;
+  padding: 10px;
+  font-size: 1.2rem;
+  color: c.$white;
+}
+
+/* ----------------------------------------
+footer上のパンくず
+---------------------------------------- */
+.f-breadcrumbs {
+  background: #f1f5f9;
+  &__inner {
+    padding: 10px 0;
+  }
+  a {
+    span {
+      color: c.$main-color;
+      font-weight: c.$bold;
+      font-size: 1.2rem;
+      @include c.pc {
+        font-size: 1.4rem;
+      }
+    }
+  }
+  span {
+    font-weight: c.$bold;
+    font-size: 1.2rem;
+    color: c.$main-color;
+    @include c.pc {
+      font-size: 1.4rem;
+    }
+  }
+  i {
+    margin: 0 10px;
+    font-style: normal;
+  }
+}

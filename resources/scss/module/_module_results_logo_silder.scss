@@ -1,0 +1,87 @@
+@use "../core/settings" as set;
+.resultslogosautoplay {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.resultslogosautoplay.slick-initialized {
+    display: block;
+    opacity: 1;
+}
+
+.results-logos-silder.slick-slide {
+    font-size: 0;
+    line-height: 1;
+    &:not(:first-child) {
+        margin-left: 5px;
+        @include set.pc {
+            margin-left: 10px;
+        }
+    }
+}
+.cv-btn3 + .results-logos-silder {
+    @include set.pc-max {
+        padding-top: 20px;
+    }
+}
+.product-main-visual + .results-logos-silder {
+    padding-top: 20px;
+    @include set.pc {
+        padding-top: 40px;
+    }
+}
+.results-logos-silder {
+    width: 100%;
+    height: auto;
+
+    &__inner {
+        width: 100%;
+        height: auto;
+    }
+
+    &__list {
+        height: 75px;
+        display: flex;
+        list-style: none;
+        @include set.pc {
+            height: 150px;
+        }
+
+        li {
+            width: 70px;
+            max-width: 70px;
+            min-width: 70px;
+            height: auto;
+            margin-left: 5px;
+            @include set.pc {
+                width: 140px !important;
+                max-width: 140px;
+                min-width: 140px;
+                margin-left: 15px;
+            }
+            &:not(:first-child) {
+                margin-left: 5px;
+            }
+            img {
+                max-width: 70px;
+                @include set.pc {
+                    max-width: 140px;
+                    min-width: 140px;
+                }
+            }
+        }
+    }
+
+    &__item {
+        width: auto;
+        height: auto;
+        font-size: 0;
+        line-height: 1;
+        &:first-child {
+            margin-bottom: 5px;
+            @include set.pc {
+                margin-bottom: 10px;
+            }
+        }
+    }
+}

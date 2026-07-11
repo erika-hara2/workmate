@@ -1,0 +1,327 @@
+@use "../core/common" as c;
+//nav
+.footer {
+    &__nav {
+        background: c.$base-color;
+        a {
+            text-decoration-line: underline;
+            @include c.pc {
+                text-decoration-line: none;
+            }
+        }
+        &__lists {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            @include c.pc {
+                flex-direction: row;
+            }
+        }
+        &__list {
+            border-bottom: 1px solid c.$border-thin-gray;
+            pointer-events: all;
+            @include c.pc {
+                padding-right: 5px;
+                border-right: 1px solid c.$border-thin-gray;
+                border-bottom: none;
+                pointer-events: none;
+            }
+            a {
+                pointer-events: all;
+                &:hover {
+                    text-decoration: none;
+                    @include c.pc {
+                        text-decoration: underline;
+                    }
+                }
+            }
+            > p {
+                font-size: 1.8rem;
+                font-weight: c.$bold;
+                position: relative;
+                margin: 0;
+                &:after {
+                    content: "\e810";
+                    font-family: "fontello";
+                    position: absolute;
+                    top: 7px;
+                    bottom: 0;
+                    right: 0;
+                    display: inline-block;
+                    width: 10px;
+                    height: 6px;
+                    margin: auto;
+                    font-size: 1.8rem;
+                    transform: rotate(90deg);
+                    @include c.pc {
+                        content: "";
+                        display: none;
+                    }
+                }
+                @include c.pc {
+                    margin-bottom: 20px;
+                    color: c.$main-color;
+                }
+                @media (min-width: 1400px) {
+                    font-size: 2.4rem;
+                }
+            }
+            > p.clicked {
+                &:after {
+                    right: 22px;
+                    transform: rotate(270deg);
+                    top: -4px;
+                }
+            }
+            &:nth-child(1) {
+                > p {
+                    margin-bottom: 15px;
+                    @include c.pc {
+                        margin-bottom: 20px;
+                    }
+                }
+                @include c.pc {
+                    width: 18.6%;
+                }
+            }
+            &:nth-child(2) {
+                @include c.pc {
+                    width: 21%;
+                }
+            }
+            &:nth-child(3) {
+                @include c.pc {
+                    width: 21.2%;
+                }
+            }
+            &:nth-child(4) {
+                @include c.pc {
+                    width: 20.54%;
+                }
+                @media (min-width: 1531px) {
+                    width: 22.54%;
+                }
+            }
+            &:nth-child(5) {
+                @include c.pc {
+                    width: 18.66%;
+                    border-right: none;
+                    padding-right: 0;
+                }
+                @media (min-width: 1531px) {
+                    width: 16.66%;
+                }
+            }
+            &:not(:first-child) {
+                @include c.pc {
+                    padding-left: 15px;
+                }
+                @media (min-width: 1400px) {
+                    padding-left: 30px;
+                }
+                @media screen and (min-width: 1531px) {
+                    padding-left: 50px;
+                }
+                > p {
+                    padding: 15px 0;
+                    @include c.pc {
+                        padding: 0;
+                    }
+                }
+            }
+            &:not(:first-child) {
+                .footer__nav__links__items {
+                    gap: 8px;
+                    &.feature {
+                        gap: 20px;
+                    }
+                }
+            }
+        }
+        &__links {
+            margin-bottom: 15px;
+            display: none;
+            @include c.pc {
+                margin-bottom: 0px;
+                display: block;
+            }
+            > p {
+                font-weight: c.$bold;
+                color: c.$main-color;
+                margin-top: 0px;
+                margin-bottom: 15px;
+                @include c.pc {
+                    margin-top: 0;
+                    font-size: 1.4rem;
+                    margin-bottom: 10px;
+                }
+                @media (min-width: 1400px) {
+                    font-size: 1.8rem;
+                }
+                span {
+                    font-weight: normal;
+                    font-size: 1.2rem;
+                    @include c.pc {
+                        font-size: 1.3rem;
+                        font-weight: c.$bold;
+                    }
+                }
+            }
+
+            a.needs {
+                font-weight: c.$bold;
+                color: c.$main-color;
+                padding-bottom: 15px;
+                border-bottom: 1px solid c.$border-thin-gray;
+                display: block;
+                position: relative;
+                margin-bottom: 15px;
+                @include c.pc {
+                    font-size: 1.8rem;
+                    padding-bottom: 40px;
+                    border-bottom: unset;
+                    margin-bottom: 0;
+                }
+                &:after {
+                    @include c.pc {
+                        position: relative;
+                        font-family: "fontello";
+                        content: "\e810";
+                        font-size: 1.8rem;
+                        top: -1px;
+                        line-height: 1;
+                        margin-left: 12px;
+                        text-decoration: none;
+                        display: inline-block;
+                    }
+                }
+            }
+            &__items {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                padding-bottom: 15px;
+                @include c.pc {
+                    gap: 20px;
+                    padding-bottom: 0;
+                }
+            }
+            &__items.CoreHR {
+                border-bottom: 1px solid c.$border-thin-gray;
+                margin-bottom: 15px;
+                @include c.pc {
+                    border-bottom: none;
+                }
+            }
+            &__items.CoreHR,
+            &__items.TarentHR,
+            &__items.about,
+            &__items.useful-contents,
+            &__items.information,
+            &__items.partner {
+                @include c.pc {
+                    margin-bottom: 40px;
+                }
+            }
+            &__items.vertical {
+                .footer__nav__links__options {
+                    &:first-child {
+                        margin-bottom: 8px;
+                        @include c.pc {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+            &__item {
+                @include c.pc {
+                    display: flex;
+                    flex-direction: column;
+                }
+                > p {
+                    font-weight: c.$bold;
+                    margin-bottom: 8px;
+                    margin-top: 0;
+                }
+                a.jinji {
+                    margin-bottom: 8px;
+                    display: inline-block;
+                }
+                a {
+                    position: relative;
+                    letter-spacing: 0;
+                    line-height: 1.7;
+                    &[target="_blank"] {
+                        &::after {
+                            // content: url(../../images/common/header/newtab.svg);
+                            width: 11px;
+                            height: 11px;
+                            display: inline-block;
+                            top: 2px;
+                            bottom: 0;
+                            right: -20px;
+                            margin: auto;
+                            line-height: 0;
+                            position: absolute;
+                            @include c.pc {
+                                top: 0px;
+                                right: -10px;
+                            }
+                            @include c.xpc {
+                                right: 10px;
+                            }
+                        }
+                    }
+                }
+                &__lists {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                    padding-left: 15px;
+                }
+                &__list {
+                    position: relative;
+                    &:before {
+                        content: "-";
+                        display: inline-block;
+                        top: 0;
+                        bottom: 0;
+                        left: -8px;
+                        margin: auto;
+                        position: absolute;
+                    }
+                }
+            }
+            &__options {
+                padding-left: 15px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                &:nth-of-type(1) {
+                    margin-bottom: 10px;
+                    @include c.pc {
+                        margin-bottom: 0;
+                    }
+                }
+                &.first {
+                    @include c.pc {
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+            &__option {
+                position: relative;
+                &:before {
+                    content: "-";
+                    display: inline-block;
+                    top: 0;
+                    bottom: 0;
+                    left: -8px;
+                    margin: auto;
+                    position: absolute;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,149 @@
+@use "../core/settings" as set;
+@use "../core/common" as c;
+// ===========================================================
+//
+//  news_list
+//
+// ===========================================================
+// お知らせ
+.top-news {
+	background-color: #f9f4ee;
+	&__head {
+		width: 100%;
+		height: 100%;
+	}
+	&__body {
+		width: 100%;
+		height: auto;
+	}
+
+	&__list {
+		width: 100%;
+		height: auto;
+		height: auto;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 30px 0;
+		// margin-bottom: 30px;
+		@include set.tab {
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 0 20px;
+			// margin-bottom: 40px;
+		}
+		@include set.pc {
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 0 30px;
+			// margin-bottom: 40px;
+		}
+	}
+
+	&__item {
+	}
+
+	&__lead {
+		width: 100%;
+		height: auto;
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 15px;
+		align-items: center;
+		h3 {
+			font-size: 1.8rem;
+			line-height: 1;
+			color: #211512;
+			font-weight: bold;
+			@include set.tab {
+				font-size: 2rem;
+			}
+			@include set.pc {
+				font-size: 2rem;
+			}
+		}
+		a {
+			position: relative;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			// margin-top: 15px;
+			font-size: 1.4rem;
+			line-height: 1.8;
+			// margin-bottom: 15px;
+			color: c.$main-color;
+			&:after {
+				font-family: fontello;
+				content: "\e804";
+				font-size: 1.5rem;
+				font-weight: 700;
+				margin-left: 10px;
+			}
+		}
+	}
+
+	// &__more {
+	// 	width: auto;
+	// 	height: auto;
+	// 	font-size: 1.4rem;
+	// 	// line-height: 1;
+	// 	color: #5ba330;
+	// 	font-weight: 500;
+	// 	padding-right: 18px;
+	// 	box-sizing: border-box;
+	// }
+
+	&__detail {
+		width: 100%;
+		height: 137px;
+		transition: 0.5s;
+		&:hover {
+			transform: scale(0.97);
+		}
+		@include set.pc {
+			height: 152px;
+		}
+
+		a {
+			width: 100%;
+			height: 100%;
+			padding: 20px 15px;
+			box-sizing: border-box;
+			background-color: #fff;
+			border-radius: 10px;
+			box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+			display: flex;
+			flex-direction: column;
+			text-decoration: none;
+			@include set.pc {
+				padding: 20px;
+			}
+		}
+		h3 {
+			font-size: 1.4rem;
+			line-height: 1.7;
+			font-weight: 500;
+			color: #211512;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			text-overflow: ellipsis;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			@include set.pc {
+				font-size: 1.6rem;
+				line-height: 1.75;
+			}
+		}
+	}
+
+	&__date {
+		display: block;
+		font-size: 1.4rem;
+		line-height: 1;
+		font-family: c.$basic-font;
+		color: #f68456;
+		font-weight: bold;
+		text-align: right;
+		margin-top: auto;
+	}
+
+	&__banner {
+	}
+}

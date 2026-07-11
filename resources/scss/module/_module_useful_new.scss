@@ -1,0 +1,114 @@
+@use "../core/settings" as set;
+
+.useful-info {
+    &__head {
+        width: 100%;
+        height: auto;
+        margin-bottom: 40px;
+    }
+
+    &__list {
+        width: 100%;
+        height: auto;
+        background-color: #f1f5f9;
+        display: grid;
+        grid-template-columns: 1fr;
+
+        gap: 50px 0;
+        padding: 20px 15px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        margin-bottom: 40px;
+        @include set.tab {
+            padding: 20px 15px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0 40px;
+        }
+        @include set.pc {
+            padding: 25px 30px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0 64px;
+        }
+    }
+
+    &__item {
+        dt {
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+            h3 {
+                font-size: 1.8rem;
+                font-weight: bold;
+                line-height: 1;
+                color: #0a437a;
+                margin-left: 25px;
+                @include set.tab {
+                    margin-left: 18px;
+                }
+                @include set.pc {
+                    font-size: 2rem;
+                    margin-left: 19px;
+                }
+                @include set.xpc {
+                    font-size: 2.6rem;
+                }
+            }
+            img {
+                width: 55px;
+                height: auto;
+                @include set.pc {
+                    width: auto;
+                }
+            }
+        }
+        dd {
+            width: 100%;
+            height: auto;
+            a {
+                &:not(:first-child) {
+                    margin-top: 15px;
+                }
+            }
+        }
+        position: relative;
+        &:not(:first-child) {
+            &::before {
+                content: "";
+                position: absolute;
+                top: -15px;
+                left: 0;
+                width: 100%;
+                height: 1px;
+                background: rgba(10, 67, 122, 0.4);
+                @include set.tab {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -20px;
+                    width: 1px;
+                    height: 100%;
+                    background: rgba(10, 67, 122, 0.4);
+                }
+                @include set.pc {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -32px;
+                    width: 1px;
+                    height: 100%;
+                    background: rgba(10, 67, 122, 0.4);
+                }
+            }
+        }
+    }
+    .btn--useful {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.7;
+        padding: 12px 0;
+    }
+}

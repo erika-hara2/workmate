@@ -1,0 +1,316 @@
+@use "../core/settings" as set;
+
+// ===========================================================
+// スライドバー
+// ===========================================================
+
+.aside-wrappear {
+  @include set.pc {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.aside-left {
+  max-width: 100%;
+  margin-bottom: 40px;
+  @include set.pc {
+    width: 870px;
+    margin-bottom: 0;
+  }
+  & p {
+    line-height: 1.6;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+.aside-right {
+  @include set.pc {
+    width: 270px;
+  }
+}
+
+.contents-sub__title {
+  color: #211512;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.sidebar-wrappear {
+  padding: 30px;
+  @include set.pc-max{
+    padding: 40px 15px;
+  }
+
+
+  // &:nth-child(odd) {
+  //   background: set.$gray-pale;
+  // }
+
+  @include set.pc {
+    border: 1px solid rgb(224, 224, 224);
+    border-radius: 10px;
+    &:nth-child(odd) {
+      background: set.$white;
+    }
+  }
+  &:nth-child(2) {
+    .sidebar-list__body {
+      a {
+        &:hover {
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+.sidebar-wrappear:not(:last-child) {
+  margin-bottom: 40px;
+  @include set.pc-max{
+    margin-bottom: 0!important;
+  }
+}
+
+.sidebar-list {
+  &__link {
+    line-height: 1;
+    box-sizing: border-box;
+    transition: 0.3s;
+  }
+  &__list {
+    position: relative;
+    a {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.4rem;
+      align-items: center;
+      margin-left: 20px;
+
+      &:hover:before {
+        content: "";
+        display: block;
+        width: 3px;
+        height: 100%;
+        background-color: set.$main-color;
+        position: absolute;
+        top: 0;
+        left: 0px;
+      }
+      &::after {
+        font-family: "fontello";
+        content: "\e804";
+        margin-left: 1em;
+        position: absolute;
+        display: inline-block;
+        text-decoration: none;
+        right: 0;
+      }
+    }
+  }
+  &__list:not(:last-child) {
+    margin-bottom: 20px;
+  }
+
+  &__body {
+    @include set.pc {
+      width: 100%;
+    }
+  }
+  &__detail,
+  &__title {
+    @include set.pc {
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+  }
+
+  &__detail {
+    @include set.pc-max {
+      width: 100%;
+      margin-bottom: 1em;
+      overflow: hidden;
+      margin-left: 20px;
+    }
+    @include set.pc {
+      margin-bottom: 6px;
+    }
+  }
+  &__date,
+  &__category {
+    @include set.pc {
+      display: inline-block;
+    }
+  }
+  &__date {
+    font-size: 12px;
+    padding-right: 14px;
+    @include set.pc-max {
+      float: left;
+    }
+    @include set.pc {
+    }
+  }
+  &__category {
+    background: set.$main-color;
+    text-align: center;
+    line-height: 1;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 50px;
+    width: fit-content;
+    @include set.pc-max {
+      float: left;
+    }
+  }
+  &__title {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.sidebar-list {
+  &__list:not(:last-child) {
+    @include set.pc-max {
+      border-bottom: 2px solid #d8d8d8;
+    }
+    a {
+      @include set.pc-max {
+        margin-bottom: 20px;
+      }
+    }
+  }
+}
+
+//新着記事
+.sidebar-list {
+  &__body {
+    position: relative;
+    a {
+      margin-left: 20px;
+      &:hover {
+        text-decoration: underline;
+        .sidebar-list__title {
+          text-decoration: underline;
+        }
+      }
+      &:hover:before {
+        content: "";
+        display: block;
+        width: 6px;
+        height: 100%;
+        background-color: set.$main-color;
+        position: absolute;
+        top: 0;
+        left: 0px;
+      }
+    }
+  }
+  &__link {
+    line-height: 1;
+    box-sizing: border-box;
+    transition: 0.3s;
+  }
+  &__list2 {
+    a {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.4rem;
+      align-items: center;
+
+      &::after {
+        font-family: "fontello";
+        content: "\e804";
+        margin-left: 1em;
+      }
+      &:hover::after {
+        display: inline-block;
+        text-decoration: none;
+      }
+    }
+  }
+  &__list2:not(:last-child) {
+    margin-bottom: 20px;
+  }
+
+  &__body {
+    @include set.pc {
+      width: 100%;
+    }
+  }
+  &__detail,
+  &__title {
+    @include set.pc {
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+  }
+
+  &__detail {
+    @include set.pc-max {
+      width: 100%;
+      margin-bottom: 1em;
+      overflow: hidden;
+    }
+    @include set.pc {
+      margin-bottom: 6px;
+      margin-left: 20px;
+    }
+  }
+  &__date,
+  &__category {
+    @include set.pc {
+      display: inline-block;
+    }
+  }
+  &__date {
+    font-size: 12px;
+    padding-right: 14px;
+    @include set.pc-max {
+      float: left;
+    }
+    @include set.pc {
+    }
+  }
+  &__category {
+    background: set.$main-color;
+    text-align: center;
+    line-height: 1;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 50px;
+    width: fit-content;
+    @include set.pc-max {
+      float: left;
+    }
+  }
+  &__title {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.sidebar-list {
+  &__list2:not(:last-child) {
+    @include set.pc-max {
+      border-bottom: 2px dotted #211512;
+    }
+    a {
+      @include set.pc-max {
+        margin-bottom: 20px;
+      }
+    }
+  }
+}

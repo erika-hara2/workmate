@@ -1,0 +1,30 @@
+@charset "UTF-8";
+
+@use "../../node_modules/sanitize.css/sanitize.css";
+@use "./core/temp-sanitize";
+@use "./layout/breadcrumbs";
+@use "./layout/header";
+@use "./layout/footer";
+
+@use "./core/button";
+@use "./core/common" as c;
+
+@use "./module/module_news_list";
+@use "./module/_module_slidebar_news";
+@use "./module/_module_pagination";
+@use "./module/module_footer_cta";
+
+.news-list {
+  @include c.pc {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__list {
+    @media (max-width: 1300px) {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+  }
+}

@@ -1,0 +1,174 @@
+@use "../core/common" as c;
+
+.footer__info {
+    @include c.pc {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+    @media (min-width: 1560px) {
+        gap: 30px;
+    }
+    &__title {
+        font-size: 1.6rem;
+        font-weight: c.$bold;
+        margin: 0 0 20px;
+        text-align: center;
+        @include c.pc {
+            font-size: 1.8rem;
+            text-align: left;
+        }
+    }
+    &-about {
+        margin-bottom: 50px;
+        @include c.pc {
+            margin-bottom: 0;
+            width: 31%;
+        }
+        @include c.xpc {
+            width: 40%;
+        }
+        @media (min-width: 1560px) {
+            width: 42%;
+        }
+    }
+    &-about__lists {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 30px;
+        justify-content: center;
+        @include c.pc {
+            gap: 20px 23px;
+            justify-content: flex-start;
+            max-width: 640px;
+        }
+        @include c.xpc {
+            gap: 20px 33px;
+        }
+        li {
+            a {
+                font-size: 1.2rem;
+                text-decoration: underline;
+                position: relative;
+                @include c.pc {
+                    font-size: 1.4rem;
+                }
+                &:hover {
+                    text-decoration: unset;
+                }
+                &[target="_blank"] {
+                    &::after {
+                        // content: url(../../images/common/header/newtab.svg);
+                        width: 11px;
+                        height: 11px;
+                        display: inline-block;
+                        top: 2px;
+                        bottom: 0;
+                        right: -5px;
+                        margin: auto;
+                        line-height: 0;
+                        position: relative;
+                        @include c.pc {
+                            margin-left: 8px;
+                            right: 3px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-service__lists {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: left;
+        gap: 25px;
+        max-width: 345px;
+        margin: auto;
+        @include c.tab {
+            flex-wrap: nowrap;
+            max-width: unset;
+            justify-content: center;
+        }
+        @include c.pc {
+            gap: 10px;
+            flex-wrap: nowrap;
+            max-width: unset;
+            margin: unset;
+        }
+        li {
+            width: calc(50% - 12.5px);
+            max-width: 160px;
+            @include c.pc {
+                &:last-child {
+                    margin-right: 0;
+                }
+            }
+            p {
+                font-size: 1.2rem;
+                margin-top: 5px;
+                margin-bottom: 0;
+                letter-spacing: 0;
+                @include c.pc {
+                    font-size: 1.2rem;
+                }
+            }
+            figure {
+                border: 2px solid #ececec;
+                margin: 0;
+                display: block;
+            }
+            @include c.pc {
+                font-size: 1.2rem;
+            }
+            a:hover {
+                opacity: 0.5;
+            }
+        }
+    }
+    &-servicelink {
+        margin-bottom: 30px;
+        @include c.pc {
+            margin-bottom: 0;
+            min-width: 200px;
+            width: 47%;
+            max-width: 473px;
+        }
+        @include c.xpc {
+            width: 38%;
+        }
+        @media (min-width: 1560px) {
+            width: 32%;
+        }
+    }
+}
+
+.footer__info-security__lists {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 40px;
+    @include c.pc {
+        justify-content: flex-start;
+        gap: 10px;
+        width: 22%;
+        margin-top: 50px;
+    }
+    @media (min-width: 1560px) {
+    }
+    li {
+        &:first-child {
+            width: 80px;
+            @include c.pc {
+                width: 100px;
+            }
+        }
+
+        &:last-child {
+            width: 172px;
+            margin-right: 0;
+            @include c.pc {
+                width: 215px;
+            }
+        }
+    }
+}

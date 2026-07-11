@@ -1,0 +1,374 @@
+// @use "../core/settings" as set;
+@use "../core/common" as c;
+
+.top-main-visual-v8 {
+    position: relative;
+    background-color: c.$main-color;
+    overflow: hidden;
+    z-index: 0;
+    &__inner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-width: 1338px; 
+        width: 100%;
+        margin: 0 auto;
+        gap: 3%;
+        padding: 50px 30px;
+
+        @media screen and (max-width: 1278px) {
+            gap: 3%;
+        }
+    }
+    &__text {
+        flex: 1;
+        max-width: 665px;
+        // width: 558px;
+        @include c.pc-max {
+            width: 100%;
+            text-align: center;
+            padding: 20px 15px;
+            margin: 0 auto;
+        }
+        > h2 {
+            color: c.$white;
+            font-weight: 900;
+            margin-bottom: 60px;
+            font-size: clamp(2.2rem, 3.5vw, 4.8rem);
+            white-space: nowrap;
+            line-height: 1.7;
+            // strong{
+            //     font-size: 2.2rem;
+            // }
+            @include c.pc-max {
+                font-size: clamp(2.2rem, 3.5vw, 4.8rem);
+                margin-bottom: 15px;
+            }
+           
+        }
+    }
+
+    &__img {
+        flex: 1;
+        max-width: 575px;
+    }
+    .cta-base__link {
+        margin-bottom: 10px;
+        display: flex;
+        @include c.pc {
+            margin-bottom: 45px;
+            justify-content: flex-start;
+            gap: 30px;
+        }
+        @include c.pc-max {
+            margin-top: 36px;
+            gap: 15px;
+        }
+    }
+    .btn {
+        // max-width: 168px;
+        // height: 50px;
+        position: relative;
+        // @include c.tab {
+        //     max-width: 250px;
+        //     height: 55px;
+        // }
+        // @include c.pc {
+        //     max-width: 260px;
+        //     height: 60px;
+        // }
+        .pc-text {
+            @include c.pc {
+                display: block;
+            }
+            @include c.pc-max {
+                display: none;
+            }
+        }
+        &--blue__label {
+            position: absolute;
+            top: -19.66px;
+            font-size: 1.4rem;
+            line-height: 1;
+            background-color: c.$main-color;
+            color: c.$white;
+            padding: 8px 16px;
+            border-radius: 100px;
+            white-space: nowrap;
+            height: auto !important;
+            left: 50%;
+            transform: translateX(-50%);
+            @include c.pc-max {
+                font-size: 1.2rem;
+            }
+            &::after {
+                content: none !important;
+            }
+        }
+        &--cta span:nth-child(2) {
+            font-size: 1.6rem;
+            @include c.pc {
+                font-size: 2rem;
+            }
+        }
+        // &--yellow span {
+        //     font-size: 1.6rem;
+        //     @include c.pc {
+        //         font-size: 2rem;
+        //     }
+        // }
+    }
+}
+.product-main-visual__sp {
+    padding: 0 15px;
+    img {
+        max-width: 100%;
+        display: block;
+        margin: 0 auto;
+        @include c.tab {
+            width: 70%;
+        }
+        @include c.pc {
+            display: none;
+        }
+    }
+    .cta-solution {
+        &__tel {
+            margin-bottom: 18px;
+            @media screen and (min-width: 375px) {
+                flex-direction: row;
+            }
+
+            @media screen and (max-width: 374px) {
+                flex-direction: column;
+            }
+        }
+        &_num {
+            font-size: 2.1rem;
+        }
+        &__reception {
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.top2-logo-slider-v8__inner {
+    padding: 12px 0;
+    background-color: c.$white;
+
+    @include c.pc {
+        padding: 20px 0;
+    }
+
+    //既存のリード文の修正
+    .lead--medium {
+        font-size: 1.2rem;
+        @include c.pc {
+            font-size: 2.4rem;
+        }
+        .small-note {
+            font-size: 0.8rem;
+            @include c.pc {
+                font-size: 1rem;
+            }
+        }
+    }
+    .lead {
+        @include c.pc-max {
+            margin-bottom: 5px;
+        }
+    }
+
+    .lead::before,
+    .lead:after {
+        width: 20px;
+        height: 22px;
+        @include c.pc {
+            width: 33px;
+            height: 36px;
+        }
+    }
+    .lead::before {
+        left: -28px;
+        @include c.pc {
+            left: -60px;
+        }
+    }
+    .lead:after {
+        right: -28px;
+        @include c.pc {
+            right: -60px;
+        }
+    }
+    //トライアルを含む
+    .top2-logo-slider-v8__textbox {
+        position: relative;
+    }
+    //sp
+    .top2-logo-slider-v8__note {
+        font-size: 1rem;
+        color: c.$black;
+
+        @include c.pc-max {
+            margin-top: 5px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+    }
+    //1300px以上
+    .top2-logo-slider-v8__note--pc {
+        @media screen and (min-width: 1300px) {
+            display: block;
+            font-size: 1rem;
+            color: c.$black;
+            text-align: right;
+            position: absolute;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+        }
+        @media screen and (max-width: 1300px) {
+            display: none;
+        }
+    }
+    //sp以上〜1300px以下
+    .top2-logo-slider-v8__note--sp {
+        @media screen and (min-width: 1300px) {
+            display: none;
+        }
+        @media screen and (max-width: 1300px) {
+            display: block;
+            font-size: 1rem;
+            color: c.$black;
+            margin-top: 5px;
+            text-align: center;
+        }
+    }
+    //既存のスライダーの修正
+    .results-logos-silder {
+        @include c.pc-max {
+            margin-bottom: 0;
+        }
+    }
+
+    .results-logos-silder__list {
+        height: 35px;
+        @include c.pc {
+            height: 75px !important;
+        }
+    }
+}
+
+.fadeUp1 {
+    animation-name: fadeUpAnime;
+    animation-duration: 0.3s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+    padding-bottom: 20px;
+    @media (max-width: 1560px) and (min-width: 1024px) {
+        max-width: 41%;
+    }
+}
+
+.fadeLeft1 {
+    animation-name: fadeLeftAnime;
+    animation-delay: 0.2s;
+    animation-duration: 0.2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+    @media (max-width: 1560px) and (min-width: 1500px) {
+        max-width: 90%;
+    }
+    @media (max-width: 1499px) and (min-width: 1201px) {
+        max-width: 80%;
+    }
+    @media (max-width: 1200px) and (min-width: 1024px) {
+        max-width: 70%;
+    }
+}
+
+.fadeLeft2 {
+    animation-name: fadeLeftAnime;
+    animation-delay: 0.4s;
+    animation-duration: 0.2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+    @media (max-width: 1560px) and (min-width: 1500px) {
+        max-width: 90%;
+    }
+    @media (max-width: 1499px) and (min-width: 1201px) {
+        max-width: 80%;
+    }
+    @media (max-width: 1200px) and (min-width: 1024px) {
+        max-width: 70%;
+    }
+}
+
+.fadeRight1 {
+    animation-name: fadeRightAnime;
+    animation-delay: 0.6s;
+    animation-duration: 0.2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+    @media (max-width: 1560px) and (min-width: 1500px) {
+        max-width: 90%;
+    }
+    @media (max-width: 1499px) and (min-width: 1201px) {
+        max-width: 80%;
+    }
+    @media (max-width: 1200px) and (min-width: 1024px) {
+        max-width: 70%;
+    }
+}
+
+.fadeRight2 {
+    animation-name: fadeRightAnime;
+    animation-delay: 0.8s;
+    animation-duration: 0.2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+    @media (max-width: 1560px) and (min-width: 1500px) {
+        max-width: 90%;
+    }
+    @media (max-width: 1499px) and (min-width: 1201px) {
+        max-width: 80%;
+    }
+    @media (max-width: 1200px) and (min-width: 1024px) {
+        max-width: 70%;
+    }
+}
+
+@keyframes fadeUpAnime {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeLeftAnime {
+    from {
+        opacity: 0;
+        transform: translate(50px, 50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0);
+    }
+}
+@keyframes fadeRightAnime {
+    from {
+        opacity: 0;
+        transform: translate(-50px, 50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0);
+    }
+}

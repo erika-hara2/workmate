@@ -1,0 +1,30 @@
+@use ".././core/common" as c;
+
+.f-breadcrumbs {
+    background: #f1f5f9;
+    &__inner {
+        padding: 10px 0;
+    }
+    a {
+        span {
+            color: c.$main-color;
+            font-weight: c.$bold;
+            font-size: 1.2rem;
+            @include c.pc {
+                font-size: 1.4rem;
+            }
+        }
+    }
+    span {
+        font-weight: c.$bold;
+        font-size: 1.2rem;
+        color: c.$main-color;
+        @include c.pc {
+            font-size: 1.4rem;
+        }
+    }
+    i {
+        margin: 0 10px;
+        font-style: normal;
+    }
+}

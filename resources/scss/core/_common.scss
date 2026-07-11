@@ -1,0 +1,643 @@
+/* ----------------------------------------
+初期設定 from base.scss
+---------------------------------------- */
+
+html {
+    font-size: 62.5%;
+    margin: 0;
+}
+
+p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+}
+
+li {
+    font-size: 1.4rem;
+}
+
+dl,
+dt,
+dd,
+ul,
+li {
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+}
+
+img {
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    color: #211512;
+    font-size: 1.4rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ----------------------------------------
+color
+---------------------------------------- */
+$main-color: #f56f43;
+$sub-color:#f9f4ee;
+$bg-orange:#f68456;
+
+$accent-color: #ffe607;
+$accent-colorA: #f56f43;
+$sub-color-green: #72c640;
+$sub-color-red: #c92548;
+$sub-color-blue: #6c8eaf;
+$white: #fff;
+$gray: #a6a1a0;
+$gray-pale: #f3f3f3;
+$border-gray: #a6a6a6;
+$black: #211512;
+$base-color: #f1f5f9;
+$link-color: #5ba330;
+$border-thin-gray: rgb(33 21 18 / 12%);
+$bg-blue: #f1f5f9;
+$box-shadow: 0px 4px 4px 0 rgba(0, 0, 0, 0.15);
+$y-line: linear-gradient(transparent 60%, #fde134 60%);
+
+/**
+* フォント
+*/
+$bold: 700;
+$basic-font: "Noto Sans JP", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", "Meiryo", sans-serif;
+
+a {
+    color: $black;
+    text-decoration: none;
+}
+
+/* ----------------------------------------
+breakpoint
+---------------------------------------- */
+/**
+* 画面サイズ
+*/
+$small-sp: 375px; /* 376>smartphone iphone8など */
+$sp: 414px; /* smartphone iphone11など */
+$tab-vertical: 768px; /* iPad縦 */
+$pc: 1024px; /* pc と iPad横 */
+$large-pc: 1200px; /*container-size*/
+
+@mixin small-sp-max {
+    @media (max-width: ($small-sp - 1)) {
+        @content;
+    }
+}
+
+@mixin small-sp {
+    @media (min-width: ($small-sp)) {
+        @content;
+    }
+}
+
+@mixin sp {
+    @media (min-width: ($sp)) {
+        @content;
+    }
+}
+
+@mixin sp-max {
+    @media (max-width: ($sp - 1)) {
+        @content;
+    }
+}
+
+@mixin tab {
+    @media (min-width: ($tab-vertical)) and (max-width: ($pc - 1)) {
+        @content;
+    }
+}
+
+@mixin tab-min {
+    @media (min-width: ($tab-vertical)) {
+        @content;
+    }
+}
+
+@mixin tab-max {
+    @media (max-width: ($tab-vertical - 1)) {
+        @content;
+    }
+}
+
+@mixin pc-max {
+    @media (max-width: ($pc - 1)) {
+        @content;
+    }
+}
+
+@mixin pc {
+    @media (min-width: ($pc)) {
+        @content;
+    }
+}
+
+@mixin xpc {
+    @media (min-width: ($large-pc)) {
+        @content;
+    }
+}
+
+// ===========================================================
+//使用頻度の高いクラス
+// ===========================================================
+.contents-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    @include pc {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+}
+
+.container {
+    @media (max-width: 1300px) {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    @include pc {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    &--full {
+        max-width: inherit;
+    }
+}
+
+.contents-title-wrappear {
+    text-align: center;
+    @include pc-max {
+        margin-bottom: 30px;
+    }
+    @include pc {
+        margin-bottom: 40px;
+    }
+    .contents-title-inner {
+        text-align: center;
+        position: relative;
+        display: inline-block;
+        margin-bottom: 0;
+        &::after {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            display: block;
+            content: "";
+            width: 9em;
+            height: 4px;
+            background-size: 11px 11px;
+            @include pc-max {
+                width: 5em;
+                height: 3px;
+            }
+        }
+    }
+
+    .contents-title-inner {
+        &::after {
+            background: $main-color;
+            background-size: 11px 11px;
+            @include pc-max {
+                background-size: 9px 9px;
+            }
+        }
+    }
+}
+
+.contents-title {
+    color:#211512;
+    font-family: $basic-font;
+    position: relative;
+    display: inline-block;
+    font-size: 3.2rem;
+    text-align: center;
+    @include pc {
+        white-space: nowrap;
+    }
+    @include pc-max {
+        font-size: 2rem;
+        letter-spacing: 0;
+    }
+}
+
+/* ----------------------------------------
+display
+---------------------------------------- */
+.is-hidden,
+.hidden {
+    display: none;
+}
+
+//
+
+.android-block {
+    display: block;
+    @include small-sp {
+        display: none;
+    }
+}
+
+.sp-block {
+    display: block;
+    @include pc {
+        display: none;
+    }
+}
+
+.sp-none {
+    @include sp-max {
+        display: none;
+    }
+}
+
+.tab-block {
+    display: block;
+    @include pc {
+        display: none;
+    }
+}
+
+.tab-none {
+    @media screen and (max-width: 1023px) {
+        display: none;
+    }
+}
+.pc-only {
+    display: none;
+    @include pc {
+        display: block;
+    }
+}
+
+.xpc-only {
+    display: none;
+    @include xpc {
+        display: block;
+    }
+}
+
+.header {
+    width: 100%;
+    height: auto;
+}
+
+/////////////////////////////
+//h2　タイトル
+////////////////////////////
+
+//NOTE:メインのタイトル・\ /のサブタイトル
+//.slash-title__lead--largeで大きくできる
+.slash-title {
+    &__lead,
+    &__main {
+        color: $main-color;
+        box-sizing: border-box;
+        font-weight: bold;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+    }
+    &__lead {
+        display: table;
+        line-height: 1;
+        font-size: 1.4rem;
+        line-height: 1.5em;
+        margin-bottom: 10px;
+        @include pc {
+            font-size: 1.8rem;
+        }
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            display: inline-block;
+            width: 21px;
+            height: 23px;
+            transform: translateY(-50%);
+            top: 50%;
+        }
+        &::before {
+            // background: url("../../images/common/icon/img_title_left.svg") center top / cover;
+            left: -25px;
+            @include pc {
+                left: -30px;
+            }
+        }
+        &:after {
+            // background: url("../../images/common/icon/img_title_right.svg") center top / cover;
+            right: -25px;
+            @include pc {
+                right: -30px;
+            }
+        }
+        &--large {
+            font-size: 1.4rem;
+            height: auto;
+            margin-bottom: 0;
+            &::before,
+            &::after {
+                width: 21px;
+                height: 23px;
+            }
+            &::before {
+                left: -40px;
+            }
+            &::after {
+                right: -40px;
+            }
+            @include pc {
+                font-size: 2.2rem;
+                &::before,
+                &::after {
+                    width: 32px;
+                    height: 35px;
+                }
+            }
+        }
+    }
+    &__main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        font-size: 2rem;
+        margin-bottom: 30px;
+        padding-bottom: 17px;
+        @include pc {
+            font-size: 3.2rem;
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+        }
+        &::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: $main-color;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            -webkit-transform: translateX(-50%);
+            @include pc-max {
+                width: 80px;
+            }
+        }
+    }
+}
+
+//NOTE:\/無しのh2タイトル
+h2.heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: auto;
+    height: auto;
+    font-size: 2rem;
+    line-height: 1.5;
+    color: $black;
+    text-align: center;
+    margin: 0 auto;
+    margin-bottom: 30px;
+    padding-bottom: 17px;
+    box-sizing: border-box;
+    @include pc {
+        font-size: 3.2rem;
+        padding-bottom: 25px;
+        margin-bottom: 40px;
+    }
+    &::before {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 3px;
+        background-color: $main-color;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        -webkit-transform: translateX(-50%);
+        @include pc-max {
+            width: 80px;
+        }
+    }
+}
+
+//NOTE:\/のタイトル
+.lead {
+    display: table;
+    position: relative;
+    line-height: 1;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1.5em;
+    color: $main-color;
+    text-align: center;
+    margin: 0 auto;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    @include pc {
+        font-size: 1.8rem;
+    }
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        width: 21px;
+        height: 23px;
+        transform: translateY(-50%);
+        top: 50%;
+    }
+    &::before {
+        // background: url("../../images/common/icon/img_title_left.svg") center top / cover;
+        left: -25px;
+        @include pc {
+            left: -30px;
+        }
+    }
+    &:after {
+        // background: url("../../images/common/icon/img_title_right.svg") center top / cover;
+        right: -25px;
+        @include pc {
+            right: -30px;
+        }
+    }
+    &--large {
+        font-size: 1.4rem;
+        height: auto;
+        margin-bottom: 0;
+        &::before,
+        &::after {
+            width: 21px;
+            height: 23px;
+        }
+        &::before {
+            left: -40px;
+        }
+        &::after {
+            right: -40px;
+        }
+        @include pc {
+            font-size: 2.2rem;
+            &::before,
+            &::after {
+                width: 32px;
+                height: 35px;
+            }
+        }
+    }
+}
+
+//////////////////////////////
+/// note
+/// //////////////////////////
+.note {
+    font-size: 1.4rem;
+
+    color: #211512;
+    margin-bottom: 30px;
+    text-align: center;
+    @include pc {
+        font-size: 1.6rem;
+        margin-bottom: 40px;
+    }
+}
+
+/////////////////////////
+/// リンク
+/// //////////////////
+.link {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: underline;
+    transition: 0.2s;
+    &:hover {
+        text-decoration: auto;
+        &::before {
+            text-decoration: auto;
+        }
+    }
+
+    &--text {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #5ba330;
+        box-sizing: border-box;
+        padding-right: 16px;
+        &::after {
+            position: absolute;
+            font-family: fontello;
+            content: "\e804";
+            line-height: 1;
+            font-size: 0.9em;
+            margin-top: 2px;
+            right: 0;
+            text-decoration: none;
+        }
+
+        @include pc {
+            font-size: 1.8rem;
+            padding-right: 21px;
+        }
+    }
+
+    &--list {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #5ba330;
+        margin-right: 16px;
+        &::after {
+            position: absolute;
+            font-family: fontello;
+            content: "\e804";
+            line-height: 1;
+            font-size: 0.9em;
+            margin-top: 2px;
+            right: 0;
+            text-decoration: none;
+        }
+    }
+    &--anchor {
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: #000;
+    }
+}
+
+//リンクテキスト
+a.text-green-link {
+    span {
+        color: $main-color;
+        border-bottom: 1px solid  $main-color;
+        &:hover {
+            border-bottom: unset;
+        }
+    }
+}
+
+a.text-blue-link {
+    span {
+        color: $main-color;
+        border-bottom: 1px solid $main-color;
+        &:hover {
+            border-bottom: unset;
+        }
+    }
+}
+
+.decoration {
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        display: inline-block;
+        top: 50%;
+        transform: translateY(-50%);
+        background-size: cover;
+    }
+    &::before {
+        // background-image: url("../../images/common/icon/img_title_left.svg");
+        left: 0;
+    }
+    &:after {
+        position: absolute;
+        display: inline-block;
+        // background-image: url("../../images/common/icon/img_title_right.svg");
+        right: 0;
+    }
+}
+

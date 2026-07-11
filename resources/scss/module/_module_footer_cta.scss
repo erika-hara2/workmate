@@ -1,0 +1,75 @@
+@use "../core/settings" as set;
+
+// ===========================================================
+//  フッターのCTA
+// ===========================================================
+.contact-link {
+    background-color: #0a437a;
+
+    &__inner {
+        width: 100%;
+        height: auto;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 60px 0;
+        box-sizing: border-box;
+    }
+    &__head {
+        width: 100%;
+        height: auto;
+        margin-bottom: 40px;
+        h2 {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: #fff;
+            line-height: 1.8;
+            text-align: center;
+        }
+    }
+
+    &__list {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 0 40px;
+    }
+
+    &__item {
+        height: 372px;
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+
+    &__img {
+        width: 120px;
+        height: auto;
+        margin: 0 auto;
+        margin-bottom: 20px;
+    }
+
+    &__content {
+        width: 100%;
+        height: auto;
+        h3 {
+            font-size: 2.3rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1;
+            color: #211512;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            letter-spacing: -0.5px;
+        }
+    }
+
+    &__link {
+        width: 100%;
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,292 @@
+@use "../core/settings" as set;
+// ===========================================================
+// ページネーション
+// ===========================================================
+$dark: #4d4d4d;
+.pagination {
+  margin: 60px 0px 0px;
+}
+
+.pagination > ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0px;
+  list-style: none;
+}
+
+.pagination > ul > li {
+  margin: 0px 0.5em;
+  width: 2em;
+  height: 2em;
+}
+
+.pagination > ul > li > a,
+.pagination > ul > li > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: $dark;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+
+.pagination > ul > li > a {
+  border: 1px solid currentColor;
+  text-decoration: none;
+}
+
+.pagination ul li a:hover {
+  background: $dark;
+  color: set.$white;
+}
+
+.pagination > ul > li > .current {
+  border: 1px solid set.$text-color;
+  background-color: $dark;
+  color: set.$white;
+  border-radius: 5px;
+}
+
+.pagination > ul > li > .next {
+  position: relative;
+  border: none;
+  border: 1px solid set.$text-color;
+  border-radius: 5px;
+}
+
+.pagination ul li .next:hover::after,
+.pagination ul li .prev:hover::before {
+  content: "\e804";
+  color: set.$white;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination > ul > li > .next::after {
+  content: "\e804";
+
+  color: set.$text-color;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination > ul > li > .prev::before {
+  transform: scale(-1, 1);
+}
+
+.pagination > ul > li > .prev::before {
+  content: "\e804";
+  color: $dark;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination > ul > li > .prev {
+  position: relative;
+  border: none;
+  border: 1px solid $dark;
+  border-radius: 5px;
+  background-color: set.$white;
+}
+
+//news 詳細
+.icon-left {
+  padding: 8px 26px 8px 10px;
+}
+
+.icon-right {
+  padding: 8px 10px 8px 26px;
+}
+
+.pagination {
+  margin: 60px 0px 0px;
+}
+
+.pagination_02 > ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0px;
+  list-style: none;
+}
+
+.pagination_02 > ul > li {
+  margin: 0px 0.5em;
+  height: 2em;
+}
+
+.pagination_02 > ul > li > a,
+.pagination_02 > ul > li > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: $dark;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+
+.pagination_02 > ul > li > a {
+  border: 1px solid currentColor;
+  text-decoration: none;
+  text-align: center;
+}
+
+.pagination_02 > ul > li > a:hover {
+  background: $dark;
+  color: set.$white;
+}
+
+.pagination_02 > ul > li > .next:hover::after,
+.pagination_02 > ul > li > .prev:hover::before {
+  color: set.$white;
+}
+
+.pagination_02 > ul > li > .current {
+  border: 1px solid set.$text-color;
+  background-color: $dark;
+  color: set.$white;
+  border-radius: 5px;
+}
+
+.pagination_02 > ul > li > .next {
+  position: relative;
+  border: none;
+  border: 1px solid set.$text-color;
+  border-radius: 5px;
+}
+
+.pagination_02 > ul > li > .next::after {
+  content: "\e804";
+  color: set.$text-color;
+  display: inline-block;
+  font-family: "fontello";
+  margin-left: 22px;
+}
+
+.pagination_02 > ul > li > .prev::before {
+  transform: scale(-1, 1);
+}
+
+.pagination_02 > ul > li > .prev::before {
+  content: "\e804";
+  color: set.$text-color;
+  display: inline-block;
+  font-family: "fontello";
+  margin-right: 22px;
+}
+
+.pagination_02 > ul > li > .prev {
+  position: relative;
+  border: none;
+  border: 1px solid set.$text-color;
+  border-radius: 5px;
+}
+
+// 導入事例カテゴリページ
+.pagination-resultes > ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0px;
+  list-style: none;
+}
+
+.pagination-resultes > ul > li {
+  
+  width: 35px;
+  height: 35px;
+  &:not(:first-child){
+    margin-left: 5px;
+  }
+}
+
+.pagination-resultes > ul > li > a,
+.pagination-resultes > ul > li > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: set.$main-color2;
+  box-sizing: border-box;
+  border-radius: 5px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  
+}
+
+.pagination-resultes > ul > li > a {
+  border: 1px solid currentColor;
+  text-decoration: none;
+  background-color: #fff;
+}
+
+.pagination-resultes ul li a:hover {
+  background: set.$main-color2;
+  color: set.$white;
+  border: 1px solid set.$text-color;
+}
+
+.pagination-resultes > ul > li > .current {
+  border: 1px solid set.$text-color;
+  background-color: set.$main-color2;
+  color: set.$white;
+  border-radius: 5px;
+  font-size: 1.6rem;
+  @include set.pc {
+    font-size: 1.5rem;
+  }
+}
+
+.pagination-resultes > ul > li > .next {
+  width: 56px;
+  position: relative;
+  border: none;
+  border: 1px solid #213665;
+  border-radius: 5px;
+}
+
+.pagination-resultes ul li .prev:hover::before {
+  content: "\e804";
+  color: set.$white;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination-resultes ul li .next:hover::after {
+  content: "次へ";
+  color: #fff;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination-resultes > ul > li > .next::after {
+  content: "次へ";
+  color: #213665;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination-resultes > ul > li > .prev::before {
+  transform: scale(-1, 1);
+}
+
+.pagination-resultes > ul > li > .prev::before {
+  content: "\e804";
+  color: set.$main-color2;
+  display: inline-block;
+  font-family: "fontello";
+}
+
+.pagination-resultes > ul > li > .prev {
+  position: relative;
+  border: none;
+  border: 1px solid set.$main-color2;
+  border-radius: 5px;
+  background-color: set.$white;
+}

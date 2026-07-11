@@ -1,0 +1,100 @@
+@use "../core/common" as c;
+@use "../core/button";
+
+.footer-cta {
+    background-color: c.$main-color;
+    h2 {
+        font-size: 2.2rem;
+        text-align: center;
+        color: c.$white;
+        font-weight: c.$bold;
+        margin-bottom: 30px;
+        @include c.pc {
+            font-size: 3.2rem;
+            margin-bottom: 40px;
+        }
+    }
+    &__items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        @include c.pc {
+            gap: 40px;
+        }
+    }
+    &__item {
+        width: calc(50% - 4.5px);
+        border-radius: 8px;
+        box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.19);
+        background: c.$white;
+        transition: 0.5s;
+        @include c.pc {
+            width: calc((100% - 120px) / 4);
+        }
+        // &:nth-child(2),
+        // &:nth-child(3) {
+        //     picture {
+        //         padding: 25px;
+        //         @include c.pc {
+        //             padding: 27px;
+        //         }
+        //     }
+        // }
+        &:hover {
+            transform: scale(0.97);
+        }
+        > a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+
+            @include c.pc {
+                padding: 30px 20px;
+            }
+
+            // picture {
+            //     display: block;
+            //     padding: 20px;
+            //     border-radius: 100px;
+            //     background: c.$base-color;
+            // }
+        }
+
+        &--ttl {
+            font-weight: c.$bold;
+            font-size: 1.8rem;
+            margin-top: 10px;
+            margin-bottom: 0;
+            @include c.pc {
+                margin-top: 20px;
+                font-size: 2.3rem;
+            }
+        }
+        &--txt {
+            margin-top: 5px;
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            @include c.pc {
+                margin-top: 10px;
+                font-size: 1.4rem;
+            }
+        }
+        .btn-yellow {
+            margin-top: 10px;
+            // padding: 10px 0;
+            position: relative;
+            // font-weight: c.$bold;
+            color: c.$main-color;
+            @include c.pc {
+                margin-top: 20px;
+                // padding: 8px 0;
+            }
+            &::after {
+                content: "\e804";
+                font-family: "fontello";
+                margin-left: 12px;
+            }
+        }
+    }
+}

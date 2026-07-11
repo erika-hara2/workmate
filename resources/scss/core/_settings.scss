@@ -1,0 +1,305 @@
+/* ----------------------------------------
+color
+---------------------------------------- */
+$main-color: #f56f43; //リニューアルの黄色メインカラー
+$black:#211512;
+
+$main-color2: #213665; //青
+$main-color3: #f1e70d; //旧黄色
+$default-color: #211512; //基本の黒
+$accent-color1: #f19700; //オレンジ
+$accent-color2: #77b60a; //緑
+$text-color: #333333; //黒
+$text-color2: #ff0539; //赤
+$validate-color: #ce6049;
+
+$white: #fff;
+$mouse-gray: #b5bccc; //背景のグレー
+$yellow-pale: #fffde7; //背景の黄色
+$yellow-pastel: #f4f0c9; //線などの黄色
+$gray-pale: #f3f3f3; //背景のグレー
+$gray-pale2: #a6a1a0; //注釈のグレー
+$gray-pastel: #ccc; //線などのグレー
+$gray-pastel2: #e8e8e8; //タブ切り替えのグレー
+$gray-medium: #a6a1a0; //ボタンのシャドー
+$gray-medium2: #afafaf; //フォームのボーダー
+$gray-medium3: #afabaa; //ボーダー
+$gray-dark: #444; //フッターのグレー背景
+$gray-dark2: #4d4d4d; //ラベルのグレー
+$orange-color: #ff9700; //オレンジ
+$link-color: #399bce; //リンク
+$link-color2: #3971f3; //リンク
+$link-color3: #21a0a0;
+$red: #e53d00;
+$icon-color: #efe01a;
+$triangle-color: #b2b2b2; //三角形の色
+$items-color: #b5bccc; //導入事例の項目の枠線
+$search-title-color: #fada2d; //ebookサイドメニューのタイトルの背景色
+$search-items-color: #fff7ad; //ebookサイドメニューのカテゴリの背景色
+
+$hover-orange: #ffcc76; //ホバー時のオレンジ
+$hover-green: #a8d45c; //ホバー時の緑
+
+$blue-pale: #dce3f3;
+$blue-pale2: #eff2f9;
+$blue-medium: #3a5faf;
+$blue-pastel: #c6d2eb;
+$orange-pale: #fff3e3; //淡いオレンジの背景
+
+//ボタン・CV
+$grad-green: linear-gradient(90deg, #16a085, #77b60a); //緑のボタン
+$grad-orange: linear-gradient(90deg, #f1960d, #f1c30d); //オレンジのボタン
+
+//背景
+$grad-bg-yellow: linear-gradient($main-color, $white); //黄色→白背景
+$grad-bg-gray: linear-gradient($gray-pastel, $white); //グレー→白の背景
+$grad-bg-white-yellow: linear-gradient(180deg, $white 0%, $white 50%, #fff7ad 25%, #fff493 25%);
+
+$default-shadow: 0 0 10px rgba(0, 0, 0, 0.2); //シャドー
+
+// ここから必要か確認
+$highlight-color: #f19700;
+$outline-color: #fff;
+$annotation-color: #a6a1a0;
+$sub-color: #77b60a;
+$yellow-color: #f6f17d;
+$hover-green: #a8d45c;
+$hover-orange: #ffcc76;
+// 各サービス
+$color-jinji: #f06e2f; // 人事
+$color-jinji-dark: #da5010;
+$color-jinji-very-bright: #fdeee7;
+$color-kintai: #5cb055; // 勤怠
+$color-kintai-dark: #498e42;
+$color-kintai-very-bright: #eef6ed;
+$color-roumu: #21b5de; // 労務
+$color-roumu-dark: #1a90b1;
+$color-roumu-very-bright: #e8f7fb;
+$color-keihiseisan: #f6b340; // 経費精算
+$color-keihiseisan-dark: #f39a0b;
+$color-keihiseisan-very-bright: #fdf4e6;
+$color-payroll: #435f99; // 給与
+$color-payroll-dark: #364d7c;
+$color-payroll-very-bright: #edf0f7;
+$color-workvital: #7f147f; // ワークバイタル
+$color-workvital-dark: #521352;
+$color-workvital-very-bright: #fff5ff;
+$color-workflow: #ec6968; // ワークフロー
+$color-workflow-dark: #e53838;
+$color-workflow-very-bright: #fce8e8;
+$color-emp: #e7211d; // 雇用契約
+$color-emp-dark: #b71714;
+$color-emp-very-bright: #fce8e8;
+$color-meeting: #ff2236; // ミーティング
+$color-prepaid: #178fc9; // 給与前払い
+$color-sign: #0066fb; // サイン
+
+
+$color-kintai_blog: #e0405f; // 勤怠・給与計算
+$color-jinji_blog: #018e42; // 人事・労務管理
+$color-keihiseisan_blog: #f2a905; // 経費精算
+$color-sign_blog: #257ed6; //電子契約
+$color-dx_blog: #6e326e; //バックオフィスDX
+
+// gradient
+$bg-grad1: linear-gradient(142deg, #fffed3, #f3e741);
+
+/**
+* フォント
+*/
+
+$text-font: "Noto Sans JP", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", "Meiryo", sans-serif;
+$title-font: "Noto Sans JP", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", "Meiryo", sans-serif;
+
+/* デフォルトサイズ */
+$default-font-size-iphone-se: 1.2rem;
+$default-font-size-sp: 1.4rem;
+$default-font-size-tab-vertical: 1.6rem;
+$default-font-size-pc: 1.8rem;
+
+/* 小さめ(注釈など) */
+$small-font-size-iphone-se: 1.2rem;
+$small-font-size-sp: 1.2rem;
+$small-font-size-tab-vertical: 1.4rem;
+$small-font-size-pc: 1.6rem;
+
+/* h3 */
+$h3-font-size-iphone-se: 1.8rem;
+$h3-font-size-sp: 2rem;
+$h3-font-size-tab-vertical: 2.2rem;
+$h3-font-size-pc: 2.4rem;
+
+/* h2 */
+$h2-font-size-iphone-se: 1.8rem;
+$h2-font-size-sp: 2.2rem;
+$h2-font-size-tab-vertical: 2.4rem;
+$h2-font-size-pc: 2.6rem;
+
+/* h1 */
+$h1-font-size-iphone-se: 2rem;
+$h1-font-size-sp: 2.4rem;
+$h1-font-size-tab-vertical: 2.6rem;
+$h1-font-size-pc: 2.8rem;
+
+/* font weight */
+
+$bold: 700;
+$normal: 400;
+$thin: 100;
+
+/* ----------------------------------------
+breakpoint
+---------------------------------------- */
+/**
+* 画面サイズ
+*/
+$iphone-se: 320px;
+$android: 360px;
+$small-sp: 375px; /* 376>smartphone iphone8など */
+$sp: 414px; /* smartphone iphone11など */
+$tab-vertical: 768px; /* iPad縦 */
+$tab-beside: 820px; /* iPad縦 */
+$pc: 1024px; /* pc と iPad横 */
+$large-pc: 1200px; /*container-size*/
+$large-xpc: 1920px;
+
+/**
+* mxin スマホファースト
+*/
+
+@mixin android {
+  @media (min-width: ($android)) {
+    @content;
+  }
+}
+
+@mixin android-max {
+  @media (max-width: ($android - 1)) {
+    @content;
+  }
+}
+
+@mixin small-sp {
+  @media (min-width: ($small-sp)) {
+    @content;
+  }
+}
+
+@mixin small-sp-max {
+  @media (max-width: ($small-sp - 1)) {
+    @content;
+  }
+}
+@mixin sp-max {
+  @media (max-width: ($sp - 1)) {
+    @content;
+  }
+}
+
+@mixin sp {
+  @media (min-width: ($sp)) {
+    @content;
+  }
+}
+
+@mixin tab {
+  @media (min-width: ($tab-vertical)) {
+    @content;
+  }
+}
+
+@mixin tab-max {
+  @media (max-width: ($tab-vertical - 1)) {
+    @content;
+  }
+}
+
+@mixin xtab {
+  @media (min-width: ($tab-beside)) {
+    @content;
+  }
+}
+
+@mixin xtab-max {
+  @media (max-width: ($tab-beside - 1)) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media (min-width: ($pc)) {
+    @content;
+  }
+}
+
+@mixin pc-max {
+  @media (max-width: ($pc - 1)) {
+    @content;
+  }
+}
+
+@mixin xpc {
+  @media (min-width: ($large-pc)) {
+    @content;
+  }
+}
+/* ----------------------------------------
+gap修正のためのmixin
+---------------------------------------- */
+/*---横のmarginのみ必要な時--*/
+//fix-gap
+@mixin fix-gap($gap) {
+  gap: 0;
+  & > * {
+    &:not(:last-child) {
+      margin-right: $gap;
+    }
+  }
+}
+//fix-gap-width
+@mixin fix-gap-w($gap, $length) {
+  gap: 0;
+  & > * {
+    &:not(:last-child) {
+      margin-right: $gap;
+    }
+    width: calc((100% - ($gap * ($length - 1))) / $length);
+  }
+}
+
+/*---タテ横のmarginが必要な時--*/
+
+//fix-gap-negativ-margin
+@mixin fix-gap-nm($gap-bottom, $gap) {
+  gap: 0;
+  margin-bottom: -$gap-bottom;
+  & > * {
+    margin-bottom: $gap-bottom;
+    &:not(:last-child) {
+      margin-right: $gap;
+    }
+  }
+}
+
+//fix-gap-bottom
+@mixin fix-gap-b($gap-bottom, $gap) {
+  gap: 0;
+  & > * {
+    margin-bottom: $gap-bottom;
+    &:not(:last-child) {
+      margin-right: $gap;
+    }
+  }
+}
+
+//fix-gap-bottom-width
+@mixin fix-gap-bw($gap-bottom, $gap, $length) {
+  gap: 0;
+  & > * {
+    margin-bottom: $gap-bottom;
+    &:not(:last-child) {
+      margin-right: $gap;
+    }
+    width: calc((100% - ($gap * ($length - 1))) / $length);
+  }
+}
